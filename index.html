@@ -81,4 +81,15 @@
 
 <nav id="ui"><button id="prev">←</button><div id="dots"></div><span id="num2">01 / 09</span><button id="next">Next →</button></nav>
 </main><div id="toast"></div>
-<script src="script.js"></script></body></html>
+<script src="script.js"></script>
+<audio id="bgm" src="music.mp3" loop preload="auto"></audio>
+<script>
+(function(){const m=document.getElementById('bgm'),ev=['click','touchend','keydown'];
+const start=()=>m.play().then(()=>ev.forEach(e=>removeEventListener(e,start,true))).catch(()=>{});
+ev.forEach(e=>addEventListener(e,start,true));
+// musik berhenti dulu saat tiup lewat mic, lanjut setelah lilin padam
+const cake=document.getElementById('cake');
+document.getElementById('mic').addEventListener('click',()=>m.pause());
+new MutationObserver(()=>{if(cake.classList.contains('out'))m.play().catch(()=>{})}).observe(cake,{attributes:true});})();
+</script>
+</body></html>
